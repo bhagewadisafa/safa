@@ -1,0 +1,75 @@
+const express = require('express');
+purpose: 'Advance payment towards bike'
+}
+];
+
+
+// --------------------------------------------------
+// API ROUTES
+// --------------------------------------------------
+
+
+// Dashboard Summary
+app.get('/api/dashboard', (req, res) => {
+res.json({
+totalEnquiries: enquiries.length,
+totalInvoices: invoices.length,
+totalReceipts: receipts.length,
+totalSales: invoices.reduce((sum, i) => sum + i.totalAmount, 0)
+});
+});
+
+
+// ---------------- ENQUIRY ----------------
+app.get('/api/enquiries', (req, res) => {
+res.json(enquiries);
+});
+
+
+app.post('/api/enquiries', (req, res) => {
+enquiries.push(req.body);
+res.json({ message: 'Enquiry added successfully' });
+});
+
+
+// ---------------- INVOICE ----------------
+app.get('/api/invoices', (req, res) => {
+res.json(invoices);
+});
+
+
+app.post('/api/invoices', (req, res) => {
+invoices.push(req.body);
+res.json({ message: 'Invoice created successfully' });
+});
+
+
+// ---------------- RECEIPT ----------------
+app.get('/api/receipts', (req, res) => {
+res.json(receipts);
+});
+
+
+app.post('/api/receipts', (req, res) => {
+receipts.push(req.body);
+res.json({ message: 'Receipt saved successfully' });
+});
+
+
+// ---------------- EMI ----------------
+app.post('/api/emi', (req, res) => {
+const { price, downPayment, months } = req.body;
+if (!price || !months) {
+return res.status(400).json({ error: 'Invalid data' });
+}
+const emi = (price - (downPayment || 0)) / months;
+res.json({ monthlyEMI: emi.toFixed(2) });
+});
+
+
+// --------------------------------------------------
+// START SERVER
+// --------------------------------------------------
+app.listen(PORT, () => {
+console.log(`Backend running at http://localhost:${PORT}`);
+});
